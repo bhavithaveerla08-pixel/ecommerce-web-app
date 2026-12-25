@@ -5,7 +5,8 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 
-app = Flask(__name__, template_folder="templates", instance_path=tempfile.gettempdir())
+app = Flask(__name__, template_folder="views", instance_path=tempfile.gettempdir())
+
 app.secret_key = os.environ.get("SECRET_KEY", "super-secret-ecommerce-key")
 local_db = os.path.join(tempfile.gettempdir(), "ecommerce.db")
 db_url = os.environ.get("DATABASE_URL", f"sqlite:///{local_db}")
